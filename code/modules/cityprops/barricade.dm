@@ -9,6 +9,8 @@
 	hitsound_type = PROJECTILE_HITSOUND_NON_LIVING
 	climbable = TRUE
 	layer = BELOW_OBJ_LAYER
+	flags_1 = ON_BORDER_1
+	pass_flags_self = LETPASSTHROW
 	var/barricade_type = "concrete"
 	armor = list("melee" = 30, "bullet" = 30, "laser" = 30, "energy" = 30, "bomb" = 20, "bio" = 50, "rad" = 50, "fire" = 50, "acid" = 10)
 

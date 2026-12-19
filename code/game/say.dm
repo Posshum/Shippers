@@ -13,7 +13,6 @@ GLOBAL_LIST_INIT(freqtospan, list(
 	"[FREQ_SYNDICATE]" = "syndradio",
 	"[FREQ_CYBERSUN]" = "cyradio",
 	"[FREQ_NGR]" = "ngrradio",
-	"[FREQ_SUNS]" = "sunsradio",
 	"[FREQ_CENTCOM]" = "centcomradio",
 	"[FREQ_SOLGOV]" = "solgovradio",
 	"[FREQ_WIDEBAND]" = "widebandradio",
@@ -107,9 +106,9 @@ GLOBAL_LIST_INIT(freqcolor, list())
 		var/atom/movable/virtualspeaker/fakespeaker = speaker
 		reliable_narrator = fakespeaker.source
 	if(ishuman(reliable_narrator))
+		var/mob/living/carbon/human/human_narrator = reliable_narrator
 		//So "fake" speaking like in hallucinations does not give the speaker away if disguised
 		if(face_name)
-			var/mob/living/carbon/human/human_narrator = reliable_narrator
 			namepart = human_narrator.name
 		//otherwise, do guestbook handling
 		else if(ismob(src))
@@ -119,7 +118,6 @@ GLOBAL_LIST_INIT(freqcolor, list())
 				if(known_name)
 					namepart = "[known_name]"
 				else
-					var/mob/living/carbon/human/human_narrator = reliable_narrator
 					namepart = "[human_narrator.get_generic_name(prefixed = TRUE, lowercase = TRUE)]"
 
 	//End name span.
@@ -263,7 +261,7 @@ GLOBAL_LIST_INIT(freqcolor, list())
 		return "2"
 	return "0"
 
-/atom/movable/proc/GetVoice(if_no_voice = "Unknown")
+/atom/proc/GetVoice(if_no_voice = "Unknown")
 	return "[src]"//Returns the atom's name, prepended with 'The' if it's not a proper noun
 
 /atom/movable/proc/IsVocal()

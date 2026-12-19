@@ -219,6 +219,10 @@
 	SEND_SIGNAL(src, COMSIG_PROJECTILE_RANGE_OUT)
 	qdel(src)
 
+/// Get splash radius of the projectile, if available
+/obj/projectile/proc/get_splash_radius()
+	return 0
+
 /// Returns the chance to hit the limb it's aiming for
 /obj/projectile/proc/get_accuracy(atom/target)
 	if(firer && HAS_TRAIT(firer, TRAIT_PERFECT_ATTACKER))
@@ -235,7 +239,7 @@
  */
 /obj/projectile/proc/on_hit(atom/target, blocked = FALSE, pierce_hit, hit_zone)
 	if(fired_from)
-		SEND_SIGNAL(fired_from, COMSIG_PROJECTILE_ON_HIT, firer, target, Angle)
+		SEND_SIGNAL(fired_from, COMSIG_PROJECTILE_ON_HIT, firer, target, Angle, hit_zone, blocked)
 	// i know that this is probably more with wands and gun mods in mind, but it's a bit silly that the projectile on_hit signal doesn't ping the projectile itself.
 	// maybe we care what the projectile thinks! See about combining these via args some time when it's not 5AM
 		SEND_SIGNAL(firer, COMSIG_MOB_ENTER_COMBAT) //If we landed the shot, enter combat mode!!!
@@ -287,6 +291,10 @@
 				if(iscarbon(L))
 					var/mob/living/carbon/carbon_target = L
 					splatter_color = carbon_target.dna.blood_type.color
+				else // simplemobs can bleed other colours too, like human mobs of other species
+					var/list/blood_dna = L.get_blood_dna_list()
+					if(length(blood_dna))
+						splatter_color = get_blood_dna_color(blood_dna)
 				new /obj/effect/temp_visual/dir_setting/bloodsplatter(target_loca, splatter_dir, splatter_color)
 			if(prob(33))
 				L.add_splatter_floor(target_loca)
@@ -576,6 +584,7 @@
 				continue
 			misser.playsound_local(get_turf(src), near_miss_sound, 100, FALSE)
 			misser.shake_animation(damage)
+			SEND_SIGNAL(misser, COMSIG_LIVING_NEAR_MISS, src)
 
 
 /**
@@ -659,16 +668,17 @@
 	var/turf/ending = return_predicted_turf_after_moves(moves, forced_angle)
 	return getline(current, ending)
 
-/obj/projectile/Process_Spacemove(movement_dir = 0)
+/obj/projectile/Process_Spacemove(movement_dir = 0, continuous_move = FALSE)
 	return TRUE	//Bullets don't drift in space
 
 /obj/projectile/process(seconds_per_tick)
-	last_process = world.time
 	if(!loc || !fired || !trajectory)
 		fired = FALSE
 		return PROCESS_KILL
+	var/time_since_last_process = world.time - last_process
+	last_process = world.time
 	if(paused || !isturf(loc))
-		last_projectile_move += world.time - last_process		//Compensates for pausing, so it doesn't become a hitscan projectile when unpaused from charged up ticks.
+		last_projectile_move += time_since_last_process		//Compensates for pausing, so it doesn't become a hitscan projectile when unpaused from charged up ticks.
 		return
 	var/elapsed_time_deciseconds = (world.time - last_projectile_move) + time_offset
 	time_offset = 0
@@ -846,6 +856,8 @@
 
 /obj/projectile/proc/process_homing()			//may need speeding up in the future performance wise.
 	if(!homing_target)
+		//stop running this check if we're not homing.
+		homing = FALSE
 		return FALSE
 	var/datum/point/PT = RETURN_PRECISE_POINT(homing_target)
 	PT.x += clamp(homing_offset_x, 1, world.maxx)
@@ -954,12 +966,10 @@
 	var/ty = (text2num(screen_loc_Y[1]) - 1) * world.icon_size + text2num(screen_loc_Y[2])
 
 	//Calculate the "resolution" of screen based on client's view and world's icon size. This will work if the user can view more tiles than average.
-	var/list/screenview = getviewsize(user.client.view)
-	var/screenviewX = screenview[1] * world.icon_size
-	var/screenviewY = screenview[2] * world.icon_size
+	var/list/screenview = view_to_pixels(user.client.view)
 
-	var/ox = round(screenviewX/2) - user.client.pixel_x //"origin" x
-	var/oy = round(screenviewY/2) - user.client.pixel_y //"origin" y
+	var/ox = round(screenview[1] / 2) - user.client.pixel_x //"origin" x
+	var/oy = round(screenview[2] / 2) - user.client.pixel_y //"origin" y
 	angle = ATAN2(tx - oy, ty - ox)
 	return list(angle, p_x, p_y)
 

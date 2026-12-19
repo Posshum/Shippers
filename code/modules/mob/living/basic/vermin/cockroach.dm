@@ -39,6 +39,7 @@
 		squash_chance = 50, \
 		squash_damage = 5, \
 	)
+	ADD_TRAIT(src, TRAIT_RADIMMUNE, INNATE_TRAIT)
 
 /mob/living/basic/cockroach/death(gibbed)
 	. = ..()

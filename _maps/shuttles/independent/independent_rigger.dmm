@@ -5188,7 +5188,7 @@
 	pixel_x = -4;
 	pixel_y = 0
 	},
-/obj/item/clothing/under/shorts/explorer,
+/obj/item/clothing/under/shorts/jorts/khaki,
 /obj/item/clothing/suit/toggle/hazard,
 /obj/item/clothing/suit/toggle/chorejacket,
 /obj/structure/closet/secure_closet{
@@ -5797,7 +5797,7 @@
 	pixel_x = -4;
 	pixel_y = 0
 	},
-/obj/item/clothing/under/shorts/explorer,
+/obj/item/clothing/under/shorts/jorts/khaki,
 /obj/item/clothing/suit/toggle/hazard,
 /obj/item/clothing/suit/toggle/chorejacket,
 /obj/structure/closet/secure_closet{
@@ -6903,7 +6903,7 @@
 	pixel_x = -4;
 	pixel_y = 0
 	},
-/obj/item/clothing/under/shorts/explorer,
+/obj/item/clothing/under/shorts/jorts/khaki,
 /obj/item/clothing/suit/toggle/hazard,
 /obj/item/clothing/suit/toggle/chorejacket,
 /obj/structure/sign/poster/radio/random{
@@ -7608,7 +7608,8 @@
 /obj/item/gps{
 	pixel_x = 10;
 	pixel_y = 0;
-	gpstag = "!SHIP"
+	gpstag = "!SHIP";
+	gps_active = 1
 	},
 /obj/item/modular_computer/tablet/preset/cheap,
 /obj/effect/turf_decal/siding/black{
