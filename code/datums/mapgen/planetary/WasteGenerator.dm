@@ -136,17 +136,15 @@
 	)
 
 	mob_spawn_list = list(
-		//hivebots, they're finally difficult.
-		/mob/living/basic/hivebot = 40,
-		/mob/living/basic/hivebot/ranged = 30,
-		/mob/living/basic/hivebot/mechanic = 25,
-		/mob/living/basic/hivebot/rapid = 15,
-		/mob/living/basic/hivebot/strong = 10,
-		//bots, are hostile
-		/mob/living/simple_animal/bot/secbot/ed209/rockplanet = 3,
-		/mob/living/simple_animal/hostile/abandoned_minebot = 15,
-		/mob/living/simple_animal/bot/floorbot/rockplanet = 15,
-		/mob/living/simple_animal/bot/secbot/ed209/rockplanet = 3,
+		// hivebots, they're finally difficult.
+		/mob/living/basic/hivebot/strong = 20,
+		/mob/living/basic/hivebot/ranged = 40,
+		/mob/living/basic/hivebot/rapid = 30,
+		// variety of hostile robots
+		/mob/living/simple_animal/hostile/automated/agrav/cybersun/waste = 3,
+		/mob/living/simple_animal/hostile/automated/quadrotor/cybersun/waste = 15,
+		/mob/living/simple_animal/hostile/automated/quadrotor/makosso/waste = 15,
+		/mob/living/simple_animal/hostile/automated/walkmine/waste = 15,
 	)
 
 	flora_spawn_chance = 25
@@ -265,9 +263,10 @@
 		/mob/living/basic/hivebot/strong = 10,
 		/mob/living/basic/hivebot/ranged = 20,
 		/mob/living/basic/hivebot/rapid = 20,
-		/mob/living/simple_animal/bot/secbot/ed209/rockplanet = 3,
-		/mob/living/simple_animal/hostile/abandoned_minebot = 15,
-		/mob/living/simple_animal/bot/floorbot/rockplanet = 15,
+		/mob/living/simple_animal/hostile/automated/agrav/cybersun/waste = 3,
+		/mob/living/simple_animal/hostile/automated/quadrotor/cybersun/waste = 15,
+		/mob/living/simple_animal/hostile/automated/quadrotor/makosso/waste = 15,
+		/mob/living/simple_animal/hostile/automated/walkmine/waste = 15,
 		/obj/structure/spawner/hivebot = 15
 	)
 	mob_spawn_chance = 2
@@ -332,10 +331,10 @@
 		/mob/living/basic/hivebot/strong = 20,
 		/mob/living/basic/hivebot/ranged = 40,
 		/mob/living/basic/hivebot/rapid = 30,
-		/mob/living/simple_animal/bot/secbot/ed209/rockplanet = 3,
-		/mob/living/simple_animal/hostile/abandoned_minebot = 15,
-		/mob/living/simple_animal/bot/floorbot/rockplanet = 15,
-		/mob/living/simple_animal/bot/secbot/ed209/rockplanet = 3,
+		/mob/living/simple_animal/hostile/automated/agrav/cybersun/waste = 3,
+		/mob/living/simple_animal/hostile/automated/quadrotor/cybersun/waste = 15,
+		/mob/living/simple_animal/hostile/automated/quadrotor/makosso/waste = 15,
+		/mob/living/simple_animal/hostile/automated/walkmine/waste = 15,
 	)
 
 	flora_spawn_chance = 30
@@ -421,43 +420,12 @@
 		/mob/living/basic/hivebot/strong = 20,
 		/mob/living/basic/hivebot/ranged = 50,
 		/mob/living/basic/hivebot/rapid = 50,
-		/mob/living/simple_animal/bot/secbot/ed209/rockplanet = 3,
-		/mob/living/simple_animal/hostile/abandoned_minebot = 15,
-		/mob/living/simple_animal/bot/floorbot/rockplanet = 15,
-		/mob/living/simple_animal/bot/secbot/ed209/rockplanet = 3,
-		/obj/structure/spawner/hivebot = 20
+		/mob/living/simple_animal/hostile/automated/agrav/cybersun/waste = 3,
+		/mob/living/simple_animal/hostile/automated/quadrotor/cybersun/waste = 15,
+		/mob/living/simple_animal/hostile/automated/quadrotor/makosso/waste = 15,
+		/mob/living/simple_animal/hostile/automated/walkmine/waste = 15,
+		/obj/structure/spawner/hivebot = 15
 	)
-
-/datum/biome/cave/waste/metal/hivebot
-	flora_spawn_list = list(
-		/obj/effect/spawner/random/trash/decal = 90,
-		/obj/effect/spawner/random/waste/radiation = 16,
-		/obj/effect/spawner/random/waste/radiation/more_rads = 2,
-		/obj/effect/spawner/random/waste/girder = 60,
-		/obj/structure/reagent_dispensers/watertank = 20,
-		/obj/item/stack/cable_coil/cut = 50,
-		/obj/structure/closet/crate/secure/loot = 3,
-		/obj/effect/spawner/random/maintenance = 2,
-		/obj/effect/spawner/random/maintenance/two = 5,
-		/obj/effect/spawner/random/maintenance/three = 10,
-		/obj/effect/spawner/random/maintenance/four = 20,
-		/obj/effect/spawner/random/waste/salvageable = 40,
-		/obj/structure/foamedmetal = 100,
-	)
-	mob_spawn_list = list( //Whoops! All hivebots!
-		/mob/living/basic/hivebot = 40,
-		/mob/living/basic/hivebot/ranged = 25,
-		/mob/living/basic/hivebot/mechanic = 25,
-		/mob/living/basic/hivebot/rapid = 15,
-		/mob/living/basic/hivebot/strong = 10,
-		/mob/living/basic/hivebot/core = 1,
-	)
-	mob_spawn_chance = 15
-	feature_spawn_list = list(
-		/obj/structure/spawner/hivebot = 10,
-		)
-
-	feature_spawn_chance = 2 //hivebot biomes should have their dongles
 
 /datum/biome/cave/waste/conc //da concrete jungle baybee
 	open_turf_types = list(
@@ -491,9 +459,10 @@
 		/mob/living/basic/hivebot/strong = 80,
 		/mob/living/basic/hivebot/ranged = 50,
 		/mob/living/basic/hivebot/rapid = 50,
-		/mob/living/simple_animal/bot/secbot/ed209/rockplanet = 3,
-		/mob/living/simple_animal/hostile/abandoned_minebot = 15,
-		/mob/living/simple_animal/bot/floorbot/rockplanet = 15,
+		/mob/living/simple_animal/hostile/automated/agrav/cybersun/waste = 3,
+		/mob/living/simple_animal/hostile/automated/quadrotor/cybersun/waste = 15,
+		/mob/living/simple_animal/hostile/automated/quadrotor/makosso/waste = 15,
+		/mob/living/simple_animal/hostile/automated/walkmine/waste = 15,
 		/obj/structure/spawner/hivebot = 15
 	)
 

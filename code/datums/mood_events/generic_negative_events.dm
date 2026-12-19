@@ -237,12 +237,10 @@
 	mood_change *= people_laughing_at_you
 	return ..()
 
-/datum/mood_event/nanite_sadness
-	description = span_warning_robot("+++++++HAPPINESS SUPPRESSION+++++++")
-	mood_change = -7
-
-/datum/mood_event/nanite_sadness/add_effects(message)
-	description = span_warning_robot("+++++++[message]+++++++")
+//These are unused so far but I want to remember them to use them later
+/datum/mood_event/surgery
+	description = span_boldwarning("HE'S CUTTING ME OPEN!!")
+	mood_change = -8
 
 /datum/mood_event/bald
 	description = span_warning("I need something to cover my head...")

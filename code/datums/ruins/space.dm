@@ -47,7 +47,7 @@
 	mission_limit = 1
 	faction = list(
 		/datum/faction/nt,
-		/datum/faction/syndicate/cybersun,
+		/datum/faction/cybersun,
 	)
 
 /datum/mission/ruin/fueling_papers/generate_mission_details()
@@ -56,7 +56,7 @@
 		name = "Nanotrasen Asset Recovery Program"
 		author = "Nanotrasen Recovery Program"
 		desc = "Pre-war, this station was evacuated pending ACLF sabotage and could not be properly scuttled with budget limitations at the time. Nanotrasen would like some documents left behind at the site to be recovered, in exchange for a fair sum."
-	if(faction == /datum/faction/syndicate/cybersun)
+	if(faction == /datum/faction/cybersun)
 		name = "Virtual Solutions Asset Retrieval"
 		author = "Cybersun Virtual Solutions"
 		desc = "Cybersun has found an orbital Nanotrasen facility that was improperly scuttled. Virtual Solutions would gladly receive any unsecured site data, and will reward you for your work."
@@ -65,6 +65,6 @@
 	name = "Kill Foreman Bonsha"
 	desc = "Defector Verron Bonsha has established a Ramzi Clique post inside a former Coalation FOB. Killing him should send the local Clique into disarray and disrupt their supply lines."
 	author = "2nd Battlegroup Headquarters"
-	faction = /datum/faction/syndicate/ngr
+	faction = /datum/faction/ngr
 	value = 2000
 	mission_limit = 1
