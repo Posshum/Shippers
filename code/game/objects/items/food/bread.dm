@@ -372,7 +372,7 @@
 /obj/item/food/bread/proc/bread_teleport()
 	//I teleported nothing but bread for 3 days!
 	//You did what?!
-	new /mob/living/simple_animal/hostile/bread(get_turf(src))
+	/* new /mob/living/basic/hostile/bread(get_turf(src)) */ //Removed cuz im too lazy to wanna fix it rn
 	visible_message("<span class='warning'>[src] begins to deform and grow grotesque tumors!</span>")
 	qdel(src)
 

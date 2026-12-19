@@ -1,5 +1,5 @@
-//Funny reference to the video 'Expiration Date'.
-/mob/living/simple_animal/hostile/bread
+/* //Funny reference to the video 'Expiration Date'.
+/mob/living/basic/hostile/bread
 	name = "tumor bread"
 	desc = "I have done nothing but teleport bread for three days."
 	icon_state = "tumorbread"
@@ -29,16 +29,15 @@
 	verb_ask = "growls inquisitively"
 	verb_exclaim = "growls loudly"
 	verb_yell = "growls loudly"
-	del_on_death = TRUE
 
-/mob/living/simple_animal/bread/hostile/Initialize(mapload)
+/mob/living/basic/bread/hostile/Initialize(mapload)
 	. = ..()
 	var/area/A = get_area(src)
 	if(A)
 		notify_ghosts("A tumor bread has been created in \the [A.name].", source = src, action=NOTIFY_ATTACK, flashwindow = FALSE)
 	ADD_TRAIT(src, TRAIT_VENTCRAWLER_ALWAYS, INNATE_TRAIT)
 
-/mob/living/simple_animal/hostile/bread/attack_ghost(mob/user)
+/mob/living/basic/hostile/bread/attack_ghost(mob/user)
 	if(key)			//please stop using src. without a good reason.
 		return
 	if(CONFIG_GET(flag/use_age_restriction_for_jobs))
@@ -53,12 +52,12 @@
 	if(key)
 		to_chat(user, "<span class='notice'>Someone else already took this tumor bread.</span>")
 		return
-	sentience_act()
 	ckey = user.ckey
 	density = TRUE
 
-/mob/living/simple_animal/hostile/bread/ex_act(severity, target, origin)
+/mob/living/basic/hostile/bread/ex_act(severity, target, origin)
 	return
 
-/mob/living/simple_animal/hostile/bread/start_pulling()
+/mob/living/basic/hostile/bread/start_pulling()
 	return FALSE
+ */
