@@ -33,11 +33,13 @@
 		return FALSE
 
 	if(M == user)
-		M.visible_message(span_notice("[user] attempts to [apply_method] [src]."))
 		if(self_delay)
 			var/skillcheck = user.mind.get_skill_modifier(/datum/skill/healing, SKILL_SPEED_MODIFIER)
+			M.visible_message(span_notice("[user] attempts to [apply_method] [src]."))
 			if(!do_after(user, self_delay * skillcheck, M))
 				return FALSE
+		else
+			M.visible_message(span_notice("[user] [apply_method]s [src]."))
 		to_chat(M, span_notice("You [apply_method] [src]."))
 		user.mind.adjust_experience(/datum/skill/healing, MEDICAL_SKILL_EASY)
 
